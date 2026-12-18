@@ -11,6 +11,7 @@
 .ligne:first-child{border-top:0}
 .ligne .titre{color:var(--texte);cursor:pointer;border:0;background:none;padding:0;font:600 15px var(--police);text-align:left}
 .ligne .titre:hover{color:var(--accent)}
+.ligne .desc{flex-basis:100%;font-size:14px;line-height:1.45;color:var(--texte);opacity:.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ligne .sous{flex-basis:100%;font-size:13px;color:var(--texte-doux)}
 .ligne.calme .titre{color:var(--texte-doux)}
 .puce{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:9999px;border:1px solid var(--bord);color:var(--texte-doux);white-space:nowrap}

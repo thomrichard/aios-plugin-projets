@@ -1,5 +1,5 @@
 /* SM4RT Projets (plugin projets) : la liste des projets de projets/, rien de plus. Une ligne par projet : son titre,
-   son statut et sa prochaine étape, lus dans l'en-tête de sa fiche, jamais modifiés ici. Un clic ouvre la fiche
+   sa description (sa partie « ## Le projet », sinon le resume de l'en-tête), son statut et sa prochaine étape, jamais modifiés ici. Un clic ouvre la fiche
    par-dessus la page (calque.js de l'interface), comme n'importe quel fichier. « En cours » : ni clos ni abandonnés. */
 (() => {
   'use strict';
@@ -20,6 +20,7 @@
     $('liste').innerHTML = l.length ? l.map(p => `<li class="ligne${rang(p) ? ' calme' : ''}">
       <button type="button" class="titre" data-chemin="${esc(p.path)}">${esc(p.titre)}</button>
       ${p.statut ? `<span class="puce">${esc(p.statut)}</span>` : ''}
+      ${p.description || p.resume ? `<span class="desc">${esc(p.description || p.resume)}</span>` : ''}
       ${p.prochaine ? `<span class="sous">→ ${esc(p.prochaine)}</span>` : ''}
     </li>`).join('') : '<li class="vide">Aucun projet en cours.</li>';
     document.querySelectorAll('#filtre button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filtre === filtre)));

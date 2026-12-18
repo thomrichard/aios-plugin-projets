@@ -12,7 +12,7 @@ Pour qui veut voir la liste de ses projets dans SM4RT. Les projets eux-mêmes re
 
 ## Ce qu'il fait
 
-- **La liste.** Une ligne par projet de `projets/` : son titre, son statut et sa prochaine étape, lus dans l'en-tête de la fiche. « En cours » montre ceux qui ne sont ni clos ni abandonnés ; « Tous », le reste aussi.
+- **La liste.** Une ligne par projet de `projets/` : son titre, sa description (la partie « ## Le projet » de la fiche, sinon son `resume`), son statut et sa prochaine étape. « En cours » montre ceux qui ne sont ni clos ni abandonnés ; « Tous », le reste aussi.
 - **Un clic ouvre la fiche**, par-dessus la page, comme n'importe quel fichier dans Fichiers. C'est là qu'on la lit et qu'on la modifie : la liste, elle, n'écrit jamais rien.
 - **« Tes projets » sur le Bureau.** Les projets ni finis ni en pause, avec leur prochaine étape. Sans ce plugin, cette partie du Bureau ne s'affiche pas.
 - **Une ligne dans le menu**, et un écran sur le pont si tu l'as.
