@@ -35,6 +35,19 @@
     } catch (e) { $('aide').textContent = 'Les projets ne se lisent pas : ' + (e.message || e); }
   }
 
+  /* « /plugins/projets/#projets%2F<slug>.md » (la pastille d'un projet dans le Bureau, un lien de l'Outbox) : sa fiche s'ouvre
+     par-dessus la liste. L'adresse perd ensuite son chemin : recharger la page montre la liste. Un chemin inconnu : la liste. */
+  function ouvrirDepuisAdresse() {
+    let chemin = ''; try { chemin = decodeURIComponent(location.hash.slice(1)); } catch (_) { }
+    if (!chemin || !D || !(D.projets || []).some(p => p.path === chemin)) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    ouvrirFiche(chemin);
+  }
+  function ouvrirFiche(chemin) {
+    if (window.SM4RTCalque) window.SM4RTCalque.ouvrir(chemin, charge);
+    else location.href = '/fichiers/#' + encodeURIComponent(chemin);
+  }
+
   $('filtre').addEventListener('click', e => {
     const b = e.target.closest('[data-filtre]'); if (!b) return;
     filtre = b.dataset.filtre; try { localStorage.setItem('sm4rt-projets:filtre', filtre); } catch (_) { }
@@ -42,9 +55,9 @@
   });
   $('liste').addEventListener('click', e => {
     const b = e.target.closest('[data-chemin]'); if (!b) return;
-    if (window.SM4RTCalque) window.SM4RTCalque.ouvrir(b.dataset.chemin, charge);
-    else location.href = '/fichiers/#' + encodeURIComponent(b.dataset.chemin);
+    ouvrirFiche(b.dataset.chemin);
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) charge(); });
-  charge();
+  addEventListener('hashchange', ouvrirDepuisAdresse);
+  charge().then(ouvrirDepuisAdresse);
 })();
