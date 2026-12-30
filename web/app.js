@@ -7,7 +7,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PAUSE = ['en-pause', 'bloque'];
   let D = null, filtre = 'vivants';
-  try { filtre = localStorage.getItem('sm4rt-projets:filtre') || 'vivants'; } catch (_) { }
+  /* the 1.x versions kept the choice between quotes: read both, or no button would be lit */
+  try { if (/^"?tous"?$/.test(localStorage.getItem('sm4rt-projets:filtre') || '')) filtre = 'tous'; } catch (_) { }
 
   function dessine() {
     if (!D) return;
